@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Which early token holds the attention sink?</title>
+  <meta name="description" content="A small recheck of Efficient Streaming Language Models with Attention Sinks: does the kept cache entry have to be token 0, or will token 1 do?">
+  <script type="module" crossorigin src="/attention-sink-position-check/assets/main-BAL_SXQ7.js"></script>
+  <link rel="stylesheet" crossorigin href="/attention-sink-position-check/assets/main-BMVWT48T.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">An independent study of StreamingLLM</p>
+  </header>
+  <main id="main">
+    <section class="opening" aria-labelledby="q">
+      <div class="opening-text">
+        <h1 id="q">Which early token holds the attention sink?</h1>
+        <p class="lead">StreamingLLM keeps a few initial tokens plus a recent window in the KV cache, so a model can read text longer than its cache. The paper always keeps a prefix that starts at token 0. We asked whether the kept entry has to be token 0, or whether token 1 does the same job.</p>
+
+        <div class="block">
+          <h2>The paper: Pythia-12B, 2,048-entry cache, PG19</h2>
+          <p>Window attention alone gave perplexity 21.62. Keeping one initial token brought it to 11.95, and keeping four gave 12.09.</p>
+        </div>
+
+        <div class="block result">
+          <h2>Our extension: Pythia-160m, 128-entry cache, 8 books</h2>
+          <p>Keeping token 1 alone worked as well as keeping token 0 alone. Mean R was 1.024 (95% CI 1.015 to 1.035, n = 8 books), where R near 1 means token 1 recovers all of token 0's gain over window attention. The registered target for a token 0 sink was an upper bound below 0.5.</p>
+          <p>Control: window attention with no initial token was worse than token 0 alone by 0.578 nats on average, on 8 of 8 books.</p>
+          <p class="example">Saved example, row 7: R 1.048, and token 1 minus token 0 was -0.02485 nats.</p>
+          <p><a class="action" href="#inspector">Inspect a book</a></p>
+        </div>
+      </div>
+      <figure class="tape-figure" aria-labelledby="tape-cap">
+        <div id="tape" class="tape"></div>
+        <figcaption id="tape-cap">Schematic of the cache, not to scale. Text runs left to right. One pinned start slot, then a recent window; the oldest window entry is evicted as each new token arrives.</figcaption>
+        <div class="tape-controls">
+          <div class="switch" role="group" aria-label="Pinned slot">
+            <button type="button" data-pin="none" aria-pressed="false">No start token</button>
+            <button type="button" data-pin="0" aria-pressed="true">Token 0 kept</button>
+            <button type="button" data-pin="1" aria-pressed="false">Token 1 kept</button>
+          </div>
+          <div class="play-row">
+            <button type="button" id="play">Play</button>
+            <button type="button" id="reset">Reset</button>
+            <span id="playstate" aria-live="polite">paused</span>
+          </div>
+        </div>
+      </figure>
+    </section>
+
+    <section aria-labelledby="repro-h">
+      <h2 id="repro-h">Our reproduction: Pythia-160m, 128-entry cache, PG19 books 0 and 1</h2>
+      <p>We reimplemented the keep-start-plus-recent cache and scored 1,919 predictions per book. Perplexity was 36.73 and 98.49 for window attention, 21.50 and 49.53 with token 0 kept, 20.57 and 48.57 with tokens 0 to 3 kept, and 18.82 and 44.47 with no eviction.</p>
+      <p>Window attention over four kept tokens is a ratio of 1.79 and 2.03 here, against 1.79 in the paper for Pythia-12B. All 3 tolerance items we registered before the run hold, so the paper's ordering reproduces at this scale.</p>
+    </section>
+
+    <section aria-labelledby="ext-h">
+      <h2 id="ext-h">Token 1 against token 0: Pythia-160m, 128-entry cache, 8 books</h2>
+      <p>The paired difference in log perplexity, token 1 kept minus token 0 kept, averaged -0.0139 nats (CI -0.0188 to -0.0086). That interval sits inside the 0.03-nat equivalence margin we registered. Token 1 scored lower on 8 of 8 books; on row 5 the gap was 0.00001 nats, a tie.</p>
+      <h3>Attention share: dense attention, Pythia-160m, 8 books</h3>
+      <p>Token 0 received 0.084 to 0.099 of attention on 7 of 8 books, against 0.30 to 0.39 for tokens 1 to 3 combined. Row 5 was a tie (0.2304 against 0.2304). We had predicted that token 0 would hold the larger share; it did not on any book.</p>
+      <p class="note">This differs from the paper's setting, not from its result: the paper never drops token 0 while keeping later tokens, and it ran larger models with larger caches.</p>
+    </section>
+
+    <div id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</div>
+    <div id="error" hidden>
+      <p>The saved per-book results could not be loaded, so the inspector is unavailable. The text above does not depend on them.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <section id="inspector" aria-labelledby="insp-h" tabindex="-1">
+      <h2 id="insp-h">Book inspector: PG19 test rows 2 to 9, Pythia-160m, 128-entry cache</h2>
+      <div id="app" hidden>
+        <div class="controls">
+          <label for="book">Book</label>
+          <select id="book"></select>
+          <fieldset class="compare">
+            <legend>Compare</legend>
+            <label><input type="radio" name="cmp" value="tok1:sink1" checked> Token 1 kept against token 0 kept</label>
+            <label><input type="radio" name="cmp" value="window:sink1"> Window only against token 0 kept</label>
+            <label><input type="radio" name="cmp" value="window:tok1"> Window only against token 1 kept</label>
+          </fieldset>
+        </div>
+        <p id="verdict" class="verdict"></p>
+        <dl id="evidence" class="pair-list evidence"></dl>
+        <div class="scroll-region chart-wrap" role="region" aria-label="Log perplexity per book, three cache policies" tabindex="0">
+          <div id="chart"></div>
+        </div>
+        <p class="chart-key"><span class="key k-window"></span>Window only <span class="key k-sink1"></span>Token 0 kept <span class="key k-tok1"></span>Token 1 kept</p>
+        <p><button type="button" id="export" class="primary">Export book card</button> <span class="muted">JSON with the data hash and claim ids; website/tools/check_export.py checks it.</span></p>
+      </div>
+    </section>
+
+    <section class="more" aria-label="Details">
+      <details>
+        <summary>Methods</summary>
+        <p>Pythia-160m on CPU, absolute positions, the first 2,048 tokens of each PG19 test book scored separately. R is (L_window minus L_tok1) divided by (L_window minus L_sink1), with L the log perplexity over predictions 129 to 2,047. The protocol was sealed before the cohort ran.</p>
+      </details>
+      <details>
+        <summary>Limits and the amended cohort</summary>
+        <p>An amendment cut the cohort from 16 books to 8 (rows 2 to 9) for the compute budget, which widens the planned 95% half-width on mean R from 0.25 to about 0.35. The sealed run stopped after 4 of 16 books; those took 815 to 990 s each. The full sealed cohort, rows 2 to 17 under 6 policies (about 4 h of CPU), is unrun.</p>
+      </details>
+      <details>
+        <summary>Evidence and checks</summary>
+        <p>A separately implemented validator recomputed every reported number from the saved per-token arrays: 27 of 27 checks pass and 10 of 10 planted corruptions are rejected. A clean rerun of rows 6 and 7 gave bit-identical per-token NLL on 6 of 6 policy runs.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <p>Paper: Efficient Streaming Language Models with Attention Sinks (Xiao, Tian, Chen, Han, Lewis; ICLR 2024; arXiv 2309.17453). Code: the authors' MIT-licensed streaming-llm release, read for reference and reimplemented here. Model: EleutherAI Pythia-160m. Data: the PG19 test split. Design review method: Unslop by Damir Sokolovsky, CC BY 4.0.</p>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Efficient Streaming Language Models with Attention Sinks; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/attention-sink-position-check">Source and supplied research evidence</a></p></body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study073-tape", "study073-inspector"],
+  "steps": [
+    {"name": "select row 5", "actions": [{"select": ["#book", "5"]}], "expect": [{"text": ["#verdict", "Row 5: .*-0\\.00001 nats"]}, {"text": ["#evidence", "0\\.2304"]}]},
+    {"name": "compare window against token 0", "actions": [{"click": "input[value='window:sink1']"}], "expect": [{"text": ["#verdict", "Window only minus token 0 kept"]}]},
+    {"name": "pin token 1 on the tape", "actions": [{"click": "[data-pin='1']"}], "expect": [{"visible": ".slot.pin-1"}]},
+    {"name": "open methods", "actions": [{"click": ".more summary"}], "expect": [{"visible": ".more details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"select": ["#book", "7"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

@@ -1,0 +1,347 @@
+{
+ "validator": "validate/validate_protocol_a1.py",
+ "label": "separately implemented local validation",
+ "scope": "AMENDMENT-1 cohort, rows 2 to 9; recomputed from saved per-token NLL arrays, the model is not rerun",
+ "inputs": {
+  "results/protocol/book002.npz": "ee22fd7abc2ff8fa7c44ecaec0297759c1090140eb516585340e33e6a45329cf",
+  "results/protocol/book002.json": "e751ae27bb3810f18ebed1a8c2a1796d9a75e499b36f7c5f9f322ea667320a82",
+  "results/protocol/book003.npz": "67694bea013087c7b8030706826259a0f9cced19ea7391c9169685c8c26a6193",
+  "results/protocol/book003.json": "0ff19df0858ba71d83534c7d8b4e61362cb35a0d4d2030760723c099ced88067",
+  "results/protocol/book004.npz": "b56c8a83b5a8a726e2bc6c9d609e0961a3dd9f6aabb4245571fbe13ed3fd2803",
+  "results/protocol/book004.json": "d988a543d7475a2c3ec185da6d69d02a6117052711fe84f1fb238afa7781c47b",
+  "results/protocol/book005.npz": "c6bc8d7bc734307c5b9dbd1e3b3f44b410a91027392629100fa59e9659204d8f",
+  "results/protocol/book005.json": "2d872f5b38daf90f52719f5ad52f2f6e0d9093adc2d1b595408df9b99757af63",
+  "results/protocol-a1/book006.npz": "eea15a40e0f6f689162124ced73edc4ced81ee0db8944eb5bf0b9f151141b22e",
+  "results/protocol-a1/book006.json": "3f50c0d173e8a03380c7524e4e67291aca8c5cac07a99fc58aad79e3751d2710",
+  "results/protocol-a1/book007.npz": "8dbd5c6b69f97c165cc21b49d0fa3d22b78a61c590d3787cfecb508fc875a653",
+  "results/protocol-a1/book007.json": "30ee80228becaf9f81d0d6a3308ce9d64d00791bf0caac2dcc450b99c2f6bd6f",
+  "results/protocol-a1/book008.npz": "49d3a89a9eff9aa1a2fb0f688c4c952d8ef45753b9f53a2aabc760dacdce6364",
+  "results/protocol-a1/book008.json": "8a869d088425a7a19413a6a1b79cdd01c2ff16b650df1d77bcc5b8183d1f987b",
+  "results/protocol-a1/book009.npz": "8fe363c6de42e60b15337eb4e633838012e136cdb5b0d6ac07876aa4e7ab6f08",
+  "results/protocol-a1/book009.json": "1dcf3c1b4be7c1c864ba64f65e21998a545a7acfafad0ace7dd0a87a115ea3d0",
+  "results/protocol-a1/analysis.json": "88bb55321c7699a5ffa5e2263ac1a220b080686602dd07c42a24b2def28ce65d",
+  "results/protocol-a1/mechanism.json": "f9ff80d58c6e8ce830992a3cce74243eb1831e53c85c2753fd1717a014d45ba1",
+  "results/freeze.json": "4be47a3592d299c9a3a405b42a47fb37620af104f13b37c151a51265e4c54be5"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "10 files; changed: []"
+  },
+  {
+   "name": "protocol states cohort rows 2 to 17 and dev rows 0 and 1",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "cohort is rows 2 to 9 (first 8 of the sealed rule)",
+   "ok": true,
+   "detail": "books [2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "json book field matches file row",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "ids length 2048 per book",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no two cohort books share token ids",
+   "ok": true,
+   "detail": "identical pairs []"
+  },
+  {
+   "name": "no cohort book equals a development book",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "policy set per book (6 on rows 2 to 5, 3 on rows 6 to 9)",
+   "ok": true,
+   "detail": "bad books []"
+  },
+  {
+   "name": "NLL arrays length 2047, finite, non-negative",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "log_ppl = mean NLL over predictions 129 to 2047 (exact)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "ppl = exp(log_ppl)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "n_scored = 1919",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "receipt stdout log_ppl matches recomputed value, return code 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "analysis books and n_books",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "R per book recomputed (exact, order kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean R recomputed (exact)",
+   "ok": true,
+   "detail": "1.024448"
+  },
+  {
+   "name": "R 95% bootstrap interval (within 0.01)",
+   "ok": true,
+   "detail": "recomputed [1.0145762924910824, 1.0345262453982225]"
+  },
+  {
+   "name": "tok1 minus sink1 per book and mean (exact)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "tok1 minus sink1 interval (within 0.01)",
+   "ok": true,
+   "detail": "recomputed [-0.01876929492117585, -0.008591563134015268]"
+  },
+  {
+   "name": "window minus sink1 mean (exact)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "count books_tok1_worse_than_sink1",
+   "ok": true,
+   "detail": "0 of 8"
+  },
+  {
+   "name": "count books_window_worse_than_sink1",
+   "ok": true,
+   "detail": "8 of 8"
+  },
+  {
+   "name": "discordant floor 6 of 8 and observed count",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "outcome label recomputed from the rules",
+   "ok": true,
+   "detail": "recomputed 'any early token works'"
+  },
+  {
+   "name": "secondary differences rows 2 to 5 (exact)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mechanism covers rows 2 to 9",
+   "ok": true,
+   "detail": "['book002', 'book003', 'book004', 'book005', 'book006', 'book007', 'book008', 'book009']"
+  },
+  {
+   "name": "mechanism means = average of layers 2 to 11",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder per-book R list",
+   "rejected": true,
+   "failed_checks": [
+    "R per book recomputed (exact, order kept)"
+   ]
+  },
+  {
+   "name": "swap one policy's NLL between two books",
+   "rejected": true,
+   "failed_checks": [
+    "log_ppl = mean NLL over predictions 129 to 2047 (exact)",
+    "receipt stdout log_ppl matches recomputed value, return code 0",
+    "R per book recomputed (exact, order kept)",
+    "mean R recomputed (exact)",
+    "R 95% bootstrap interval (within 0.01)",
+    "tok1 minus sink1 per book and mean (exact)",
+    "tok1 minus sink1 interval (within 0.01)",
+    "count books_tok1_worse_than_sink1",
+    "discordant floor 6 of 8 and observed count"
+   ]
+  },
+  {
+   "name": "change one token NLL by 0.5 nats",
+   "rejected": true,
+   "failed_checks": [
+    "log_ppl = mean NLL over predictions 129 to 2047 (exact)",
+    "receipt stdout log_ppl matches recomputed value, return code 0",
+    "R per book recomputed (exact, order kept)",
+    "mean R recomputed (exact)",
+    "tok1 minus sink1 per book and mean (exact)"
+   ]
+  },
+  {
+   "name": "change reported mean R by 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "mean R recomputed (exact)"
+   ]
+  },
+  {
+   "name": "membership: drop row 9",
+   "rejected": true,
+   "failed_checks": [
+    "cohort is rows 2 to 9 (first 8 of the sealed rule)",
+    "analysis books and n_books",
+    "R per book recomputed (exact, order kept)",
+    "mean R recomputed (exact)",
+    "tok1 minus sink1 per book and mean (exact)",
+    "window minus sink1 mean (exact)",
+    "count books_window_worse_than_sink1",
+    "discordant floor 6 of 8 and observed count",
+    "mechanism covers rows 2 to 9"
+   ]
+  },
+  {
+   "name": "membership: replace row 8 with development row 0",
+   "rejected": true,
+   "failed_checks": [
+    "no cohort book equals a development book"
+   ]
+  },
+  {
+   "name": "label flip: swap sink_1+127 and tok1_1+127 on row 5",
+   "rejected": true,
+   "failed_checks": [
+    "log_ppl = mean NLL over predictions 129 to 2047 (exact)",
+    "receipt stdout log_ppl matches recomputed value, return code 0",
+    "R per book recomputed (exact, order kept)",
+    "mean R recomputed (exact)",
+    "tok1 minus sink1 per book and mean (exact)",
+    "window minus sink1 mean (exact)",
+    "count books_tok1_worse_than_sink1",
+    "discordant floor 6 of 8 and observed count",
+    "secondary differences rows 2 to 5 (exact)"
+   ]
+  },
+  {
+   "name": "label flip: outcome to position-0 sink",
+   "rejected": true,
+   "failed_checks": [
+    "outcome label recomputed from the rules"
+   ]
+  },
+  {
+   "name": "count change: tok1 worse on 8",
+   "rejected": true,
+   "failed_checks": [
+    "count books_tok1_worse_than_sink1"
+   ]
+  },
+  {
+   "name": "sealed file hash changed",
+   "rejected": true,
+   "failed_checks": [
+    "sealed files match results/freeze.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 1.024448246892193,
+  "R_ci95": [
+   1.0145762924910824,
+   1.0345262453982225
+  ],
+  "R_per_book": [
+   1.0230438895907583,
+   1.0119025524566145,
+   1.0417174919300694,
+   1.0000200604787364,
+   1.026938835334557,
+   1.0478980684385741,
+   1.0204065950385222,
+   1.0236584818697116
+  ],
+  "tok1_minus_sink1_mean": -0.01393145238045207,
+  "tok1_minus_sink1_ci95": [
+   -0.01876929492117585,
+   -0.008591563134015268
+  ],
+  "window_minus_sink1_mean": 0.5776975202211745,
+  "books_tok1_worse": 0,
+  "books_window_worse": 8,
+  "n_books": 8,
+  "outcome": "any early token works",
+  "mechanism_books_token0_larger": 0,
+  "mechanism_books": 8,
+  "log_ppl": {
+   "2": {
+    "dense": 3.4614753085086463,
+    "window_0+128": 4.43337869698944,
+    "sink_1+127": 3.767095847467402,
+    "sink_4+124": 3.7470513268465515,
+    "skip0_3+125": 3.7515945954096575,
+    "tok1_1+127": 3.7517420990468002
+   },
+   "3": {
+    "dense": 3.4624410088088156,
+    "window_0+128": 4.11510831281642,
+    "sink_1+127": 3.5320613262684994,
+    "sink_4+124": 3.5244963669041516,
+    "skip0_3+125": 3.525481238065297,
+    "tok1_1+127": 3.525121578926442
+   },
+   "4": {
+    "dense": 3.003941803995999,
+    "window_0+128": 3.7269012574536586,
+    "sink_1+127": 3.2459461853261766,
+    "sink_4+124": 3.2369110923437154,
+    "skip0_3+125": 3.231377780803562,
+    "tok1_1+127": 3.2258819459859724
+   },
+   "5": {
+    "dense": 2.8126698248661506,
+    "window_0+128": 3.4455221287455586,
+    "sink_1+127": 2.921197402530936,
+    "sink_4+124": 2.926632273042037,
+    "skip0_3+125": 2.922313610248341,
+    "tok1_1+127": 2.921186884325915
+   },
+   "6": {
+    "window_0+128": 3.6672815095192535,
+    "sink_1+127": 2.9785665453441634,
+    "tok1_1+127": 2.9600133663318053
+   },
+   "7": {
+    "window_0+128": 3.929398038012261,
+    "sink_1+127": 3.4105595223407463,
+    "tok1_1+127": 3.385708159608544
+   },
+   "8": {
+    "window_0+128": 3.9394781139603396,
+    "sink_1+127": 3.4009528522570363,
+    "tok1_1+127": 3.3899633853234428
+   },
+   "9": {
+    "window_0+128": 3.4301111013268564,
+    "sink_1+127": 2.8092193155194316,
+    "tok1_1+127": 2.7945299584618537
+   }
+  }
+ }
+}

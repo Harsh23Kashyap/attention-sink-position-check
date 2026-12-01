@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T19:48:13+0530",
+ "files": {
+  "PROTOCOL.md": "ca51d886c74ec2fef2c4f9823f88548c441eab1f0164f9c89e810b6417762d3b",
+  "environment/pyproject.toml": "e1367c372760e52893a85f73579722a41531e13a0272a118ad2ab2f757ae47f4",
+  "environment/uv.lock": "327e7a24f5d53d5a5512deba384b2481abdcf319f3bdbc2f7dbfb60e94bd18a5",
+  "scripts/analyze.py": "b7d0a39db02c005eea4098ef9d838ec6a252422d5d0efcbcd04b6247abf9d009",
+  "scripts/drive.py": "395c63f53e71be7bda30d9506238c93bfe58ae4911f26571700ad254d8fdbada",
+  "scripts/eval_book.py": "d605926875bf1ae675eb5e716234d861554d5d2c8e99743cf85fadfca96576bf",
+  "scripts/mechanism.py": "4bcaae4f3c3c4be9d97b61e5971b22bfd5edab4777e459ff93ceaba80e315ab1",
+  "scripts/run_protocol.py": "3c8a55b1e98dbcff4f427a96b621070d82de3248cb9dc15900b5a1924a3bdb49",
+  "src/sinkeval.py": "745bb86ca37ea77e92dff9f9ed44b5226e8e12d87df3dcf4be9545e56de96c48",
+  "tests/test_sink.py": "35ae79f883b8aa90610fe14ea8ef9a54cedc2ae814d3f4b92c0499cc6b40a19e"
+ }
+}

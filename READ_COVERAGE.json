@@ -1,0 +1,116 @@
+{
+ "paper": {
+  "title": "Efficient Streaming Language Models with Attention Sinks",
+  "version": "arXiv 2309.17453v4",
+  "url": "https://arxiv.org/abs/2309.17453v4",
+  "pdf_sha256": "e8a7de67c7c57642648362651b4cf64fd852467e18865a298916a36098314819"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "3 StreamingLLM (3.1 failure of window attention, 3.2 rolling KV cache with attention sinks, 3.3 pre-training with a sink token)",
+  "4 Experiments: 4.1 language modeling on long texts",
+  "4.5 Ablation studies (initial token count, cache size)",
+  "4.6 Efficiency results",
+  "5 Conclusion",
+  "Reproducibility statement",
+  "Appendix A Discussions (Limitations)"
+ ],
+ "pages_total": 21,
+ "pages_read": 11,
+ "pages_skimmed": 10,
+ "pages_read_list": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  15
+ ],
+ "pages_skimmed_list": [
+  11,
+  12,
+  13,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21
+ ],
+ "figures_total": 25,
+ "figures_inspected": [
+  "Figure 3 (perplexity on 20K tokens, four families; rendered from figures/nll_curve.pdf and viewed as an image)",
+  "Figure 1 (scheme, caption read in LaTeX source)",
+  "Table 1 (linebreak sinks, Llama-2-13B, LaTeX source)",
+  "Table 2 (number of initial tokens, LaTeX source)",
+  "Table 6 (cache size, LaTeX source)",
+  "Figure 5 (4M-token perplexity; caption read in LaTeX source only)"
+ ],
+ "code": {
+  "repo": "https://github.com/mit-han-lab/streaming-llm",
+  "commit": "2e5042606d69933d88fbf909bd77907456b9b4dd",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "examples/eval_long_ppl.py",
+    "lines": 110
+   },
+   {
+    "path": "streaming_llm/kv_cache.py",
+    "lines": 119
+   },
+   {
+    "path": "streaming_llm/utils.py",
+    "lines": 112
+   },
+   {
+    "path": "streaming_llm/enable_streaming_llm.py",
+    "lines": 38
+   },
+   {
+    "path": "streaming_llm/pos_shift/modify_gpt_neox.py",
+    "lines": 109
+   },
+   {
+    "path": "LICENSE",
+    "lines": 21
+   },
+   {
+    "path": "README.md",
+    "lines": 86
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "examples/run_streaming_llama.py",
+   "reason": "chat generation demo, not the perplexity path"
+  },
+  {
+   "path": "streaming_llm/pos_shift/modify_llama.py",
+   "reason": "Llama only; the scaled run uses a GPT-NeoX model"
+  },
+  {
+   "path": "streaming_llm/pos_shift/modify_falcon.py",
+   "reason": "Falcon only"
+  },
+  {
+   "path": "Sections 4.2 to 4.4 and appendices B to H",
+   "reason": "pre-training, streaming QA, StreamEval, LongBench and attention maps are not the reproduced result; skimmed only"
+  }
+ ],
+ "open_questions": [
+  "Does a 160M Pythia model show the window-attention perplexity jump at all? Table 2 shows the smallest gap for Pythia-12B (21.62 vs 12.09).",
+  "modify_gpt_neox.py patches the transformers 4.33 GPT-NeoX attention forward; whether it applies unchanged on a current transformers release is unchecked.",
+  "Table 2 uses 400K tokens of concatenated PG19; how many tokens are needed before a small-scale perplexity gap is stable is unknown.",
+  "eval_long_ppl.py without --enable_pos_shift keeps original positions; which setting produced Table 2 is not stated in the paper."
+ ]
+}

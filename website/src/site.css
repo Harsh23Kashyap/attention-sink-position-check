@@ -1,0 +1,117 @@
+:root {
+  --page: #f5f6f7;
+  --surface: #ffffff;
+  --text: #1d2329;
+  --text-2: #47515b;
+  --muted: #56606a;
+  --accent: #004370;
+  --on-accent: #ffffff;
+  --s-window: #6f7882;
+  --s-sink1: #004370;
+  --s-tok1: #9a4a00;
+  --line: rgba(29, 35, 41, 0.1);
+  --band: rgba(0, 67, 112, 0.07);
+  --head: "Big Caslon", "Big Caslon Medium", Georgia, serif;
+  --body: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, serif;
+  --mono: Menlo, "SF Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #14181c;
+    --surface: #1c2127;
+    --text: #e6e9ec;
+    --text-2: #b4bcc4;
+    --muted: #a1aab3;
+    --accent: #86bde8;
+    --on-accent: #14181c;
+    --s-window: #8f99a3;
+    --s-sink1: #86bde8;
+    --s-tok1: #e0a35c;
+    --line: rgba(230, 233, 236, 0.1);
+    --band: rgba(134, 189, 232, 0.1);
+  }
+}
+
+body { background: var(--page); color: var(--text); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+.skip { background: var(--surface); color: var(--text); }
+a { color: var(--accent); text-underline-offset: 0.2em; }
+h1, h2, h3 { font-family: var(--head); font-weight: 500; line-height: 1.2; margin: 0 0 0.75rem; }
+h1 { font-size: 2.25rem; }
+h2 { font-size: 1.375rem; }
+h3 { font-size: 1.125rem; margin-top: 1.5rem; }
+p { margin: 0 0 0.75rem; max-width: 44rem; }
+
+.masthead, main, footer { padding-inline: clamp(12px, 4vw, 32px); max-width: 76rem; margin-inline: auto; }
+.masthead { padding-top: 1.5rem; }
+.kicker { color: var(--muted); font-size: 0.9375rem; margin: 0; }
+main > section { padding-block: 2rem; border-top: 1px solid var(--line); }
+main > section.opening { border-top: 0; padding-top: 1rem; }
+
+.opening { display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 64rem) { .opening { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
+.lead { font-size: 1.25rem; color: var(--text-2); }
+.block { margin-top: 1.5rem; }
+.result { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(12px, 3vw, 24px); }
+.example { font-family: var(--body); color: var(--text-2); border-left: 3px solid var(--s-tok1); padding-left: 12px; }
+.action { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; background: var(--accent); color: var(--on-accent); border-radius: 6px; text-decoration: none; }
+.note { color: var(--text-2); }
+.muted { color: var(--muted); font-size: 0.9375rem; }
+
+.tape-figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(12px, 3vw, 20px); }
+.tape svg { width: 100%; display: block; }
+.tape-figure figcaption { color: var(--muted); font-size: 0.9375rem; margin: 0.75rem 0; }
+.slot.window { fill: var(--s-window); }
+.slot.evicted { fill: none; stroke: var(--s-window); stroke-dasharray: 2 2; opacity: 0.7; }
+.slot.future { fill: var(--line); }
+.slot.pinned.pin-0 { fill: var(--s-sink1); }
+.slot.pinned.pin-1 { fill: var(--s-tok1); }
+.slot { transition: fill 0.4s ease-out; }
+
+.tape-controls { display: grid; gap: 0.75rem; }
+.switch { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.play-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+#playstate { color: var(--muted); font-size: 0.9375rem; }
+
+button { background: var(--surface); color: var(--text); border: 1px solid var(--s-window); border-radius: 6px; padding: 0 0.875rem; cursor: pointer; }
+button:hover { background: var(--page); }
+button[aria-pressed="true"], button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+select { background: var(--surface); color: var(--text); border: 1px solid var(--s-window); border-radius: 6px; padding: 0 0.5rem; }
+
+#inspector .controls { display: grid; gap: 0.75rem; grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
+#inspector label[for="book"] { font-weight: 500; }
+.compare { border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 1rem; margin: 0; }
+.compare legend { padding: 0 0.25rem; font-weight: 500; }
+.compare label { display: flex; gap: 0.5rem; align-items: center; min-height: 44px; }
+.compare input { min-height: auto; width: 1.125rem; height: 1.125rem; accent-color: var(--accent); }
+.verdict { font-size: 1.125rem; margin-top: 1.25rem; }
+.evidence { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: clamp(12px, 3vw, 20px); max-width: 44rem; margin: 0 0 1.25rem; }
+.evidence dt { color: var(--text-2); }
+.evidence dd { margin: 0; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.9375rem; }
+
+.chart-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem; max-width: 52rem; }
+#chart svg { min-width: 36rem; width: 100%; display: block; }
+#chart .grid { stroke: var(--line); }
+#chart .tick, #chart .rowlab { font-family: var(--mono); font-size: 11px; fill: var(--muted); }
+#chart .rowlab.sel { fill: var(--text); }
+#chart .band { fill: var(--band); }
+#chart .span { stroke: var(--line); stroke-width: 2; }
+#chart .d-window { fill: var(--s-window); }
+#chart .d-sink1 { fill: var(--s-sink1); }
+#chart .d-tok1 { fill: var(--surface); stroke: var(--s-tok1); stroke-width: 2; }
+.chart-key { color: var(--text-2); font-size: 0.9375rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: center; margin-top: 0.5rem; }
+.key { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 50%; margin-right: 0.25rem; vertical-align: -0.05em; }
+.k-window { background: var(--s-window); }
+.k-sink1 { background: var(--s-sink1); }
+.k-tok1 { border: 2px solid var(--s-tok1); }
+
+#status:empty { display: none; }
+#error { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-block: 1rem; }
+
+.more details { border-top: 1px solid var(--line); padding-block: 0.25rem; max-width: 52rem; }
+.more summary { cursor: pointer; display: flex; align-items: center; font-family: var(--head); font-size: 1.125rem; }
+footer { color: var(--muted); font-size: 0.9375rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+footer p { margin: 0 0 0.25rem; }
+@media (max-width: 40rem) { h1 { font-size: 1.625rem; } .lead { font-size: 1.125rem; } }
+h1, h2, h3, summary { font-variant-numeric: lining-nums; }
+select { max-width: 100%; width: 100%; }
+@media (min-width: 40rem) { p { hyphens: manual; } }

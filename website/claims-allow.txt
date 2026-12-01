@@ -1,0 +1,7 @@
+# Structural numbers: dataset and policy names, license version, HTTP status
+19
+127
+124
+125
+4.0
+404

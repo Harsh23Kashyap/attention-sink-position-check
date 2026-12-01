@@ -1,0 +1,9 @@
+{
+ "slug": "study-073",
+ "institution": "Carnegie Mellon University",
+ "area": "machine learning systems: streaming LLM inference and KV cache eviction",
+ "accent": "#004370",
+ "type_pairing": "Big Caslon headings / Charter text / Menlo token tape",
+ "archetype": "cache tape reading copy: question and paper above, study and book inspector below",
+ "signature": "a 128-slot KV cache tape with one pinned start slot and a rolling window"
+}
